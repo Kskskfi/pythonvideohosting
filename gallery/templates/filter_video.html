@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Отфильтрованные видео</h1>
+    {% for video in videos %}
+        <div class="video-item">
+            <h3>{{ video.title }}</h3>
+            <video width="560" height="315" controls>
+                <source src="{{ video.video_file.url }}" type="video/mp4">
+            </video>
+            <p>{{ video.description }}</p>
+            <p>Лайков: {{ video.like_count }}, Дизлайков: {{ video.dislike_count }}</p>
+        </div>
+    {% empty %}
+        <p>Видео не найдены.</p>
+    {% endfor %}
+{% endblock %}
+

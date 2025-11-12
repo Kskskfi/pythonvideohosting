@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% if user.is_authenticated %}
+        <h1>Добро пожаловать, {{ user.username }}!</h1>
+        <h2>Все видео</h2>
+        {% for video in videos %}
+            <div class="video-item">
+                <h3>{{ video.title }}</h3>
+                <video width="560" height="315" controls>
+                    <source src="{{ video.video_file.url }}" type="video/mp4">
+                </video>
+                <p>{{ video.description }}</p>
+                <p>Лайков: {{ video.like_count }}, Дизлайков: {{ video.dislike_count }}</p>
+                <form action="{% url 'like_video' video.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">Лайк/Дизлайк</button>
+                </form>
+                <form action="{% url 'add_comment' video.id %}" method="post" class="comments">
+                    {% csrf_token %}
+                    <textarea name="text" placeholder="Ваш комментарий" required></textarea>
+                    <button type="submit">Добавить комментарий</button>
+                </form>
+                <div class="comments">
+                    {% for comment in video.comments.all %}
+                        <p><strong>{{ comment.user.username }}:</strong> {{ comment.text }}</p>
+                    {% empty %}
+                        <p>Комментариев пока нет.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <h1>Добро пожаловать!</h1>
+        <p>Пожалуйста, <a href="{% url 'login' %}">войдите</a> или <a href="{% url 'register' %}">зарегистрируйтесь</a>, чтобы загружать и просматривать видео.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Мой аккаунт</h1>
+    <a href="{% url 'upload_video' %}">Загрузить видео</a>
+    <h2>Мои видео</h2>
+    {% for video in videos %}
+        <div class="video-item">
+            <h3>{{ video.title }}</h3>
+            <video width="560" height="315" controls>
+                <source src="{{ video.video_file.url }}" type="video/mp4">
+            </video>
+            <p>{{ video.description }}</p>
+            <p>Лайков: {{ video.like_count }}, Дизлайков: {{ video.dislike_count }}</p>
+        </div>
+    {% empty %}
+        <p>Вы ещё не загрузили ни одного видео.</p>
+    {% endfor %}
+{% endblock %}
